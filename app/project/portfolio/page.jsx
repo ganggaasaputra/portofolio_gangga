@@ -12,6 +12,7 @@ export default function PortfolioDetail() {
     "/portfolio-2.png",
     "/portfolio-3.png",
     "/portfolio-4.png",
+    "/portfolio-5.png",
   ];
 
   // 2. State untuk melacak gambar yang sedang aktif
