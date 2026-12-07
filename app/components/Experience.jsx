@@ -31,7 +31,11 @@ const Experience = () => {
         <div>
           <h3 className="text-2xl font-ovo mb-6">Work Experience</h3>
           <div className="border-l-2 border-gray-300 dark:border-white/30 pl-5 flex flex-col gap-8">
-            <article className="space-y-3">
+            <article className="relative space-y-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1.6875rem] top-1.5 h-3 w-3 rounded-full bg-gray-600 ring-[3px] ring-white dark:bg-white dark:ring-darkTheme"
+              />
               <div>
                 <h4 className="text-lg font-semibold">
                   IT Development &amp; IT Consultant Intern
@@ -79,7 +83,11 @@ const Experience = () => {
                 </li>
               </ul>
             </article>
-            <article className="space-y-3">
+            <article className="relative space-y-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1.6875rem] top-1.5 h-3 w-3 rounded-full bg-gray-600 ring-[3px] ring-white dark:bg-white dark:ring-darkTheme"
+              />
               <div>
                 <h4 className="text-lg font-semibold">Network Technician Intern</h4>
                 <p className="text-gray-700 dark:text-white/80">
@@ -118,7 +126,11 @@ const Experience = () => {
         <div>
           <h3 className="text-2xl font-ovo mb-6">Organizational Experience</h3>
           <div className="border-l-2 border-gray-300 dark:border-white/30 pl-5 flex flex-col gap-8">
-            <article className="space-y-3">
+            <article className="relative space-y-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1.6875rem] top-1.5 h-3 w-3 rounded-full bg-gray-600 ring-[3px] ring-white dark:bg-white dark:ring-darkTheme"
+              />
               <div>
                 <h4 className="text-lg font-semibold">
                   Coordinator of Communications and Information
@@ -150,7 +162,11 @@ const Experience = () => {
               </ul>
             </article>
 
-            <article className="space-y-3">
+            <article className="relative space-y-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1.6875rem] top-1.5 h-3 w-3 rounded-full bg-gray-600 ring-[3px] ring-white dark:bg-white dark:ring-darkTheme"
+              />
               <div>
                 <h4 className="text-lg font-semibold">
                   Research and Development Officer
@@ -186,7 +202,11 @@ const Experience = () => {
               </ul>
             </article>
 
-            <article className="space-y-3">
+            <article className="relative space-y-3">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[1.6875rem] top-1.5 h-3 w-3 rounded-full bg-gray-600 ring-[3px] ring-white dark:bg-white dark:ring-darkTheme"
+              />
               <div>
                 <h4 className="text-lg font-semibold">
                   Head of Arts and Sports Division
