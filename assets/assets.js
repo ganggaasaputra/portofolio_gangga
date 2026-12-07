@@ -52,6 +52,8 @@ import sertif_2_page1 from "./sertif_2_page1.jpg";
 import sertif_2_page2 from "./sertif_2_page2.jpg";
 import sertif_3_page1 from "./sertif_3_page1.jpg";
 import sertif_3_page2 from "./sertif_3_page2.jpg";
+import sertif_4_page1 from "./sertif_4_page1.jpg";
+import sertif_4_page2 from "./sertif_4_page2.jpg";
 
 export const assets = {
   user_image,
@@ -108,6 +110,8 @@ export const assets = {
   sertif_2_page2,
   sertif_3_page1,
   sertif_3_page2,
+  sertif_4_page1,
+  sertif_4_page2,
 };
 
 export const workData = [
@@ -126,7 +130,7 @@ export const workData = [
   {
     title: "KKN Logo Design Project",
     description: "Graphics Design",
-    bgImage: "/design-1.png",
+    bgImage: "/work-3.png",
     link: "/project/design",
   },
 ];
@@ -181,6 +185,16 @@ export const certificationData = [
     credential_id: "21211989840-1908/DTA/BLSDM.Komdigi/2026",
     full_description:
       "Completed the national Intermediate Assistant Web Developer certification through the Digital Talent Scholarship 2026 program. This certification reflects intermediate-level web development competencies for supporting the development of more effective and structured web applications.",
+  },
+  {
+    thumbnail: assets.sertif_4_page1,
+    full_image: [assets.sertif_4_page1, assets.sertif_4_page2],
+    title: "Programming Fundamental - Nasional",
+    issuer: "Digital Talent Academy, Digital Talent Scholarship 2026",
+    date_issued: "29 October 2026",
+    credential_id: "21212094840-662/DTA/BLSDM.Komdigi/2026",
+    full_description:
+      "Completed 102 hours of Programming Fundamental training organized by the Digital Talent Development Center. The program ran from 26 February to 31 December 2026 and covered full-stack development and programming fundamentals (18 hours), HTML (17 hours), CSS (19 hours), JavaScript (20 hours), and DOM manipulation and interactivity (28 hours).",
   },
 ];
 

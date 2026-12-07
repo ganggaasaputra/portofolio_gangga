@@ -3,7 +3,7 @@
 Welcome to my personal web developer portfolio! This repository contains the source code for my portfolio website, designed to showcase my skills in full-stack web development, backend data systems, and IT hardware consultation.
 
 ## 🚀 Live Demo
-*(You can add your Vercel deployment link here later, e.g., https://portofolio-gangga.vercel.app)*
+*(You can add your Vercel deployment link here later, e.g., https://ganggaadityasaputra.vercel.app/)*
 
 ## ✨ Key Features
 - **Modern UI/UX:** Built with a clean, responsive layout using Tailwind CSS v4.

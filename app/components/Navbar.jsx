@@ -63,6 +63,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             </a>
           </li>
           <li>
+            <a className="font-ovo" href="#experience">
+              Experience
+            </a>
+          </li>
+          <li>
             <a className="font-ovo" href="#publication">
               Publication
             </a>
@@ -135,6 +140,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
           <li>
             <a className="font-ovo" onClick={closeMenu} href="#certifications">
               Certifications
+            </a>
+          </li>
+          <li>
+            <a className="font-ovo" onClick={closeMenu} href="#experience">
+              Experience
             </a>
           </li>
           <li>
