@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Navbar from "./components/Navbar";
 import Certifications from "./components/Certifications";
+import Experience from "./components/Experience";
 import Publication from "./components/Publication";
 import Work from "./components/Work";
 
@@ -41,6 +42,7 @@ export default function Home() {
       <Header isDarkMode={isDarkMode} />
       <About isDarkMode={isDarkMode} />
       <Certifications isDarkMode={isDarkMode} />
+      <Experience />
       <Publication />
       <Work isDarkMode={isDarkMode} />
       <Contact isDarkMode={isDarkMode} />
