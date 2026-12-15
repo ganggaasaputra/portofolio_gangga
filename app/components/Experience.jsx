@@ -50,36 +50,25 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  Developed Presenly, an enterprise attendance application,
-                  end-to-end, reducing HR attendance data recapitulation time
-                  by 80%.
+                  [Development] Developed "KawalDeal", a B2B Sales Pipeline Analytics & Revenue Intelligence application, end-to-end.
                 </li>
                 <li>
-                  Designed relational database architectures and built a
-                  centralized REST API processing over 200 simultaneous daily
-                  attendance transactions while maintaining 85% system uptime.
+                  [Development] Designed a relational database and a centralized REST API to manage sales pipeline data.s
                 </li>
                 <li>
-                  Improved the administrative dashboard UI/UX, accelerating
-                  employee leave and permit approvals by 2x.
+                  [Development] Built an analytics dashboard to track deal progress and support revenue-related decisions.
                 </li>
                 <li>
-                  Executed system testing and security audits, ensuring 99.9%
-                  encryption of user geolocation data and identities in
-                  accordance with corporate security standards.
+                  [Development] Conducted system testing and security audits to protect client and sales transaction data.
                 </li>
                 <li>
-                  Led B2B technical demonstrations of Presenly and onboarded 2
-                  corporate clients.
+                  [Consulting] Demonstrated Presenly by KSG, a subscription-based application, contributing to the onboarding of 1 corporate client.
                 </li>
                 <li>
-                  Mapped client business logic, translating HR operational
-                  requirements into scalable software infrastructure solutions.
+                  [Consulting] Translated client HR requirements into business logic and software solutions.
                 </li>
                 <li>
-                  Provided technical consultation and implementation support to
-                  client management, increasing user adoption by 40% during
-                  the digitalization transition.
+                  [Consulting] Provided consultation and implementation support to client management, increasing user adoption by 40%.
                 </li>
               </ul>
             </article>
@@ -99,24 +88,16 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  Deployed integrated network security systems at Pemerintahan
-                  Desa Leran, Manyar, installing 20 IP cameras and completing IP
-                  allocation, connectivity testing, and end-to-end network
-                  synchronization.
+                  Deployed an IP camera surveillance system for the Leran Village Government, Manyar, installing 12 IP cameras and handling IP address allocation, connectivity testing, and network integration.
                 </li>
                 <li>
-                  Applied hands-on fiber optic splicing and installed and
-                  terminated fiber optic and UTP cabling to provide stable
-                  LAN/WLAN connectivity.
+                  Performed fiber optic splicing, cable pulling, and termination (fiber optic and UTP) to support stable LAN/WLAN connectivity.
                 </li>
                 <li>
-                  Configured and maintained routers, switches, and access
-                  points, and troubleshot issues to minimize network downtime.
+                  Configured, maintained, and troubleshot routers, switches, and access points to minimize network downtime.
                 </li>
                 <li>
-                  Prepared network topology diagrams and maintenance reports,
-                  coordinating field installations with technical teams in
-                  compliance with HSE standards.
+                  Prepared topology diagrams and maintenance reports, and coordinated with technical teams during field installations in compliance with Health, Safety, and Environment (HSE) standards.
                 </li>
               </ul>
             </article>
