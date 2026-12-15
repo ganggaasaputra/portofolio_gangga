@@ -22,7 +22,7 @@ const publicationData = [
     description:
       "A study on developing a laptop sales forecasting system using the Triple Exponential Smoothing method, with Alibaba Original Store as the case study, to support more accurate inventory planning and sales decisions.",
     status: "Published",
-    link: "#",
+    link: "http://eprints.umg.ac.id/id/eprint/17800",
   },
 ];
 
