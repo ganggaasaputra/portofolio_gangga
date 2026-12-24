@@ -5,28 +5,43 @@ import { motion } from "motion/react";
 
 const Contact = () => {
   const [result, setResult] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    if (isSending) return;
+
+    setIsSending(true);
     setResult("Sending....");
     const formData = new FormData(event.target);
 
     formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY);
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
+    const fallbackMessage =
+      "Failed to send your message. Please try again or contact me by email.";
 
-    const data = await response.json();
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-    if (data.success) {
-      setResult("Form Submitted Successfully");
-      event.target.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message);
+      const data = await response.json();
+
+      if (data.success) {
+        setResult("Form Submitted Successfully");
+        event.target.reset();
+      } else {
+        console.error("Web3Forms error", data);
+        setResult(data.message || fallbackMessage);
+      }
+    } catch (error) {
+      // Koneksi terputus atau respons bukan JSON
+      console.error("Contact form error", error);
+      setResult(fallbackMessage);
     }
+
+    setIsSending(false);
   };
 
   return (
@@ -35,7 +50,7 @@ const Contact = () => {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
       id="contact"
-      className="w-full px-[12%] py-10 scroll-mt-20 bg-[url('/footer-bg-color.png')] bg-no-repeat bg-center bg-size-[90%_auto] dark:bg-none"
+      className="w-full px-[12%] py-10 scroll-mt-20 overflow-x-clip bg-[url('/footer-bg-color.png')] bg-no-repeat bg-center bg-size-[90%_auto] dark:bg-none"
     >
       <motion.h4
         initial={{ y: -20, opacity: 0 }}
@@ -49,7 +64,7 @@ const Contact = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         Get In Touch
       </motion.h2>
@@ -113,7 +128,8 @@ const Contact = () => {
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.3 }}
           type="submit"
-          className="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover"
+          disabled={isSending}
+          className="disabled:opacity-60 disabled:cursor-not-allowed py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover"
         >
           Send Message{" "}
           <Image
@@ -124,7 +140,7 @@ const Contact = () => {
         </motion.button>
 
         {/* Menambahkan text-center agar notifikasi sukses berada di tengah */}
-        <p className="mt-4 text-center text-gray-700 dark:text-white/80">
+        <p role="status" className="mt-4 text-center text-gray-700 dark:text-white/80">
           {result}
         </p>
       </motion.form>

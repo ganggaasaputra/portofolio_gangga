@@ -22,7 +22,7 @@ const Experience = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         Experience
       </motion.h2>
@@ -42,7 +42,7 @@ const Experience = () => {
                 </h4>
                 <p className="text-gray-700 dark:text-white/80">
                   PT Konsulta Semen Gresik (Semen Indonesia Group) | Gresik,
-                  Indonesia
+                  East Java
                 </p>
                 <p className="text-sm text-gray-500 dark:text-white/60">
                   Sep 2026 - Present
@@ -50,10 +50,10 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  [Development] Developed "KawalDeal", a B2B Sales Pipeline Analytics & Revenue Intelligence application, end-to-end.
+                  [Development] Developed &quot;KawalDeal&quot;, a B2B Sales Pipeline Analytics & Revenue Intelligence application, end-to-end.
                 </li>
                 <li>
-                  [Development] Designed a relational database and a centralized REST API to manage sales pipeline data.s
+                  [Development] Designed a relational database and a centralized REST API to manage sales pipeline data.
                 </li>
                 <li>
                   [Development] Built an analytics dashboard to track deal progress and support revenue-related decisions.
@@ -62,7 +62,9 @@ const Experience = () => {
                   [Development] Conducted system testing and security audits to protect client and sales transaction data.
                 </li>
                 <li>
-                  [Consulting] Demonstrated Presenly by KSG, a subscription-based application, contributing to the onboarding of 1 corporate client.
+                  [Consulting] Demonstrated Presenly, a subscription-based
+                  application, contributing to the onboarding of 1 corporate
+                  client.
                 </li>
                 <li>
                   [Consulting] Translated client HR requirements into business logic and software solutions.
@@ -80,7 +82,7 @@ const Experience = () => {
               <div>
                 <h4 className="text-lg font-semibold">Network Technician Intern</h4>
                 <p className="text-gray-700 dark:text-white/80">
-                  CV. Rozitech Multimedia Indonesia | Gresik, Indonesia
+                  CV. Rozitech Multimedia Indonesia | Gresik, East Java
                 </p>
                 <p className="text-sm text-gray-500 dark:text-white/60">
                   Aug 2025 - Oct 2025
@@ -117,8 +119,8 @@ const Experience = () => {
                   Coordinator of Communications and Information
                 </h4>
                 <p className="text-gray-700 dark:text-white/80">
-                  Student Executive Board, University of Muhammadiyah Gresik |
-                  Gresik, Indonesia
+                  Student Executive Board of University of Muhammadiyah Gresik |
+                  Gresik, East Java
                 </p>
                 <p className="text-sm text-gray-500 dark:text-white/60">
                   Oct 2024 - Sep 2025
@@ -126,19 +128,21 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  Integrated the BEM WhatsApp Hotline with the official website
-                  to digitize student aspiration management, resolving over 200
-                  inquiries and complaints within a 24-hour SLA.
+                  Integrated the BEM WhatsApp hotline with the official website
+                  to digitize student feedback management, resolving over 200
+                  inquiries and complaints within a 24-hour Service Level
+                  Agreement (SLA).
                 </li>
                 <li>
-                  Directed digital communication strategies and social media
-                  campaigns, increasing online engagement by 35% and sharing
-                  university updates with over 3,000 active students.
+                  Led digital communication strategies and public campaigns on
+                  official social media, increasing online engagement by 35% and
+                  delivering important university updates to over 3,000 active
+                  students.
                 </li>
                 <li>
-                  Coordinated information-sharing for over 18 Student Activity
-                  Units (UKM) and 37 Department Associations (HMJ), streamlining
-                  workflows and reducing information silos across campus.
+                  Built a centralized information-sharing network for 18 Student
+                  Activity Units (UKM) and 37 Department Associations (HMJ),
+                  streamlining internal coordination.
                 </li>
               </ul>
             </article>
@@ -153,8 +157,8 @@ const Experience = () => {
                   Research and Development Officer
                 </h4>
                 <p className="text-gray-700 dark:text-white/80">
-                  Informatics Engineering Student Association, University of
-                  Muhammadiyah Gresik | Gresik, Indonesia
+                  Informatics Engineering Student Association of University of
+                  Muhammadiyah Gresik | Gresik, East Java
                 </p>
                 <p className="text-sm text-gray-500 dark:text-white/60">
                   Sep 2023 - Oct 2024
@@ -162,23 +166,24 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  Assessed needs and evaluated over 5 core departmental
-                  programs, contributing to a 35% increase in their effectiveness
-                  in developing students&apos; academic and technical skills.
+                  Conducted needs assessments and performance evaluations for
+                  over 5 core departmental programs to improve students&apos;
+                  academic and technical skills.
                 </li>
                 <li>
-                  Developed training frameworks and organizational SOPs adopted
-                  for over 185 Informatics Engineering students.
+                  Developed training frameworks and Standard Operating
+                  Procedures (SOPs) that were officially adopted for over 185
+                  Informatics Engineering students.
                 </li>
                 <li>
-                  Audited student service indicators and prepared quarterly,
-                  data-driven evaluation reports, improving decision-making
-                  transparency and quality by 40%.
+                  Audited student service performance indicators and prepared
+                  data-driven quarterly evaluation reports to support
+                  transparency and board decision-making.
                 </li>
                 <li>
-                  Started a mentoring program combining IT skills and
-                  professional ethics, supporting the development of over 50
-                  active members.
+                  Initiated a mentoring program combining IT skills with
+                  professional ethics, mentoring and monitoring the development
+                  of over 50 active members.
                 </li>
               </ul>
             </article>
@@ -193,8 +198,8 @@ const Experience = () => {
                   Head of Arts and Sports Division
                 </h4>
                 <p className="text-gray-700 dark:text-white/80">
-                  Muhammadiyah Student Association (IMM), University of
-                  Muhammadiyah Gresik | Gresik, Indonesia
+                  Muhammadiyah Student Association (IMM) – University of
+                  Muhammadiyah Gresik | Gresik, East Java
                 </p>
                 <p className="text-sm text-gray-500 dark:text-white/60">
                   Nov 2024 - Oct 2025
@@ -202,19 +207,19 @@ const Experience = () => {
               </div>
               <ul className="list-disc space-y-2 pl-5 text-gray-600 dark:text-white/70">
                 <li>
-                  Led 6 divisional programs, engaging over 128 Engineering
+                  Led 6 core divisional programs, engaging over 128 Engineering
                   Faculty students and increasing inter-commissariat
                   participation by 35%.
                 </li>
                 <li>
-                  Managed strategic planning and an IDR 12 million operating
-                  budget, completing all program targets on time while
-                  achieving 15% cost efficiency.
+                  Managed strategic planning and an operational budget of IDR 12
+                  million, achieving 100% of program targets on time with 15%
+                  cost savings.
                 </li>
                 <li>
-                  Created a talent-mapping system for over 60 members and
-                  selected delegates who earned 3 awards in university-level
-                  arts and sports competitions.
+                  Designed a talent mapping system for over 60 members and sent
+                  delegates who won 3 awards in university-level arts and sports
+                  competitions.
                 </li>
               </ul>
             </article>

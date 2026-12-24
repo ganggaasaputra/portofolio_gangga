@@ -95,7 +95,8 @@ export default function PortfolioDetail() {
         {/* Tombol Kiri */}
         <button
           onClick={prevImage}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          aria-label="Previous image"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
         >
           &#10094;
         </button>
@@ -103,7 +104,8 @@ export default function PortfolioDetail() {
         {/* Tombol Kanan */}
         <button
           onClick={nextImage}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          aria-label="Next image"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
         >
           &#10095;
         </button>
@@ -114,6 +116,7 @@ export default function PortfolioDetail() {
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
+              aria-label={`Show image ${index + 1}`}
               className={`w-2.5 h-2.5 rounded-full transition ${
                 currentIndex === index
                   ? "bg-white scale-125"

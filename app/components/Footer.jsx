@@ -9,7 +9,7 @@ const Footer = ({ isDarkMode }) => {
         {/* Atribut alt diisi */}
         <Image
           src={isDarkMode ? assets.logo_dark : assets.logo}
-          alt="Logo"
+          alt="Gangga logo"
           className="w-36 mx-auto mb-2"
         />
 
@@ -25,7 +25,7 @@ const Footer = ({ isDarkMode }) => {
         <a
           href="https://wa.me/6285121802003"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="Chat on WhatsApp at 085121802003"
           className="mt-1 inline-flex items-center gap-2 dark:text-white"
         >
@@ -49,6 +49,7 @@ const Footer = ({ isDarkMode }) => {
           <li>
             <a
               target="_blank"
+              rel="noopener noreferrer"
               href="https://github.com/GanggaaSaputra"
               className="hover:text-black dark:hover:text-white transition-colors duration-300"
             >
@@ -58,6 +59,7 @@ const Footer = ({ isDarkMode }) => {
           <li>
             <a
               target="_blank"
+              rel="noopener noreferrer"
               href="https://www.linkedin.com/in/gangga-aditya-saputra"
               className="hover:text-black dark:hover:text-white transition-colors duration-300"
             >
@@ -67,6 +69,7 @@ const Footer = ({ isDarkMode }) => {
           <li>
             <a
               target="_blank"
+              rel="noopener noreferrer"
               href="https://www.instagram.com/gnggsptr_/"
               className="hover:text-black dark:hover:text-white transition-colors duration-300"
             >

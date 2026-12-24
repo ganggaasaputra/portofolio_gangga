@@ -1,31 +1,31 @@
 import { assets } from "@/assets/assets";
 import Image from "next/image";
-import React, { useRef, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-const Navbar = ({ isDarkMode, setIsDarkMode }) => {
+const navLinks = [
+  { href: "#top", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#experience", label: "Experience" },
+  { href: "#publication", label: "Publication" },
+  { href: "#work", label: "Project" },
+  { href: "#contact", label: "Contact" },
+];
+
+const Navbar = ({ isDarkMode, toggleTheme }) => {
   const [isScroll, setIsScroll] = useState(false);
-  const sideMenuRef = useRef();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const openMenu = () => {
-    sideMenuRef.current.style.transform = "translateX(-16rem)";
-  };
-
-  const closeMenu = () => {
-    sideMenuRef.current.style.transform = "translateX(16rem)";
-  };
+  const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
     const updateScrollState = () => setIsScroll(window.scrollY > 50);
 
-    const handleScroll = () => {
-      updateScrollState();
-    };
-
     updateScrollState();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", updateScrollState);
 
     // Cleanup function untuk mencegah memory leak
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
   return (
@@ -36,133 +36,99 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
       <nav
         className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 ${isScroll ? "bg-white/50 backdrop-blur-lg shadow-sm dark:bg-darkTheme dark:shadow-white/20" : ""}`}
       >
-        <a href="#top">
+        <a href="#top" className="shrink-0 mr-6 2xl:mr-14">
           <Image
             src={isDarkMode ? assets.logo_dark : assets.logo}
-            alt="Logo"
-            className="w-28 cursor-pointer mr-14"
+            alt="Gangga - back to top"
+            className="w-28 cursor-pointer"
           />
         </a>
 
         <ul
-          className={`hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 ${isScroll ? "" : "bg-white/50 shadow-sm dark:border dark:border-white/50 dark:bg-transparent"} dark:text-white`}
+          className={`hidden lg:flex items-center gap-8 rounded-full px-12 py-3 ${isScroll ? "" : "bg-white/50 shadow-sm dark:border dark:border-white/50 dark:bg-transparent"} dark:text-white`}
         >
-          <li>
-            <a className="font-ovo" href="#top">
-              Home
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#certifications">
-              Certifications
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#experience">
-              Experience
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#publication">
-              Publication
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#work">
-              Project
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" href="#contact">
-              Contact
-            </a>
-          </li>
+          {navLinks.map(({ href, label }) => (
+            <li key={href}>
+              <a className="font-ovo" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        <div className="flex items-center gap-4">
-          <button onClick={() => setIsDarkMode((prev) => !prev)}>
+        {/* shrink-0 menjaga ikon tetap 24px walau menu padat */}
+        <div className="flex items-center gap-4 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              isDarkMode ? "Switch to light mode" : "Switch to dark mode"
+            }
+            className="shrink-0 cursor-pointer"
+          >
             <Image
               src={isDarkMode ? assets.sun_icon : assets.moon_icon}
-              alt="Toggle Theme"
+              alt=""
               className="w-6"
             />
           </button>
           <a
             href="#contact"
-            className="hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 font-ovo dark:border-white/50 dark:text-white"
+            className="hidden xl:flex items-center gap-3 px-6 2xl:px-10 py-2.5 border border-gray-500 rounded-full 2xl:ml-4 font-ovo dark:border-white/50 dark:text-white"
           >
             Contact{" "}
             <Image
               src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon}
-              alt="Arrow"
+              alt=""
               className="w-3"
             />
           </a>
 
-          <button className="block md:hidden ml-3" onClick={openMenu}>
+          <button
+            type="button"
+            className="block lg:hidden ml-3 shrink-0 cursor-pointer"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+          >
             <Image
               src={isDarkMode ? assets.menu_white : assets.menu_black}
-              alt="Menu"
+              alt=""
               className="w-6"
             />
           </button>
         </div>
 
         {/* -- Mobile Menu -- */}
-
-        <ul
-          ref={sideMenuRef}
-          className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white"
+        {/* invisible saat tertutup supaya tautannya tidak bisa difokus keyboard */}
+        <div
+          id="mobile-menu"
+          className={`lg:hidden py-20 px-10 fixed right-0 top-0 w-64 z-50 h-dvh overflow-y-auto bg-rose-50 transition-[translate,visibility] duration-500 dark:bg-darkHover dark:text-white ${isMenuOpen ? "visible translate-x-0" : "invisible translate-x-full"}`}
         >
-          <div className="absolute right-6 top-6" onClick={closeMenu}>
+          <button
+            type="button"
+            className="absolute right-6 top-6 cursor-pointer"
+            onClick={closeMenu}
+            aria-label="Close menu"
+          >
             <Image
               src={isDarkMode ? assets.close_white : assets.close_black}
-              alt="Close Menu"
-              className="w-5 cursor-pointer"
+              alt=""
+              className="w-5"
             />
-          </div>
+          </button>
 
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#top">
-              Home
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#certifications">
-              Certifications
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#experience">
-              Experience
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#publication">
-              Publication
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#work">
-              Project
-            </a>
-          </li>
-          <li>
-            <a className="font-ovo" onClick={closeMenu} href="#contact">
-              Contact
-            </a>
-          </li>
-        </ul>
+          <ul className="flex flex-col gap-4">
+            {navLinks.map(({ href, label }) => (
+              <li key={href}>
+                <a className="font-ovo" onClick={closeMenu} href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </>
   );

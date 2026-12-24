@@ -24,7 +24,7 @@ const About = ({ isDarkMode }) => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         About Me
       </motion.h2>
@@ -43,7 +43,8 @@ const About = ({ isDarkMode }) => {
         >
           <Image
             src={assets.user_image}
-            alt="user"
+            alt="Gangga Aditya Saputra"
+            sizes="(min-width: 640px) 320px, 256px"
             className="w-full rounded-3xl"
           />
         </motion.div>
@@ -54,16 +55,14 @@ const About = ({ isDarkMode }) => {
           className="flex-1"
         >
           <p className="mb-10 max-w-2xl font-ovo">
-            Informatics Engineering graduate and passionate Software Engineer
-            with hands-on experience in full-stack web development and network
-            engineering. Proficient in building robust applications, alongside a
-            proven track record in designing data-driven forecasting systems.
-            During my networking internship, I gained practical expertise in
-            designing and simulating enterprise network architectures,
-            specifically implementing VLAN configurations for IP Camera systems.
-            Leveraging a background in IT sales consulting, I combine a deep
-            understanding of hardware requirements with a strong passion for
-            developing scalable software and modern IT infrastructure.
+            Informatics Engineering graduate with internship experience in
+            software development, IT consulting, and network infrastructure.
+            Skilled in building business applications with REST APIs and
+            relational databases, and able to translate business requirements
+            into practical digital solutions. Also experienced in installing
+            fiber optic and IP camera networks in line with HSE standards.
+            Adaptable, motivated, and eager to build and improve web
+            applications as part of a development team.
           </p>
 
           <motion.ul className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
@@ -105,15 +104,16 @@ const About = ({ isDarkMode }) => {
             transition={{ duration: 0.6, delay: 1.5 }}
             className="flex items-center gap-3 sm:gap-5"
           >
-            {toolsData.map((tool, index) => (
+            {toolsData.map(({ name, icon }) => (
               <motion.li
                 whileInView={{ scale: 1.1 }}
                 className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500"
-                key={index}
+                key={name}
+                title={name}
               >
                 <Image
-                  src={tool}
-                  alt="Tool"
+                  src={icon}
+                  alt={name}
                   className="w-7 sm:w-8 object-contain"
                 />
               </motion.li>

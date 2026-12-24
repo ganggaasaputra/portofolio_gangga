@@ -100,7 +100,8 @@ export default function SalesForecastDetail() {
         {/* Tombol Kiri */}
         <button
           onClick={prevImage}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          aria-label="Previous image"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
         >
           &#10094;
         </button>
@@ -108,7 +109,8 @@ export default function SalesForecastDetail() {
         {/* Tombol Kanan */}
         <button
           onClick={nextImage}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          aria-label="Next image"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
         >
           &#10095;
         </button>
@@ -119,6 +121,7 @@ export default function SalesForecastDetail() {
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
+              aria-label={`Show image ${index + 1}`}
               className={`w-2.5 h-2.5 rounded-full transition ${
                 currentIndex === index
                   ? "bg-white scale-125"
@@ -145,7 +148,7 @@ export default function SalesForecastDetail() {
             <p className="text-gray-700 dark:text-white/80 mb-6 leading-relaxed">
               This system was developed as a case study for Alibaba Original
               Store to solve the challenge of inventory management. By utilizing
-              sales data from 2023 to 2025, the application calculates trends
+              sales data from January 2020 to March 2026, the application calculates trends
               and seasonality through the Triple Exponential Smoothing
               algorithm, allowing the store to anticipate market demand and
               optimize their laptop stock efficiently.
@@ -159,7 +162,7 @@ export default function SalesForecastDetail() {
                 Implementation of the Triple Exponential Smoothing algorithm for
                 accurate time-series forecasting.
               </li>
-              <li>Dynamic processing of monthly sales data (2023–2025).</li>
+              <li>Dynamic processing of monthly sales data (January 2020 – March 2026).</li>
               <li>Interactive data visualization and reporting dashboards.</li>
               <li>Secure backend architecture for database management.</li>
             </ul>

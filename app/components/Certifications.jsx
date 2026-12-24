@@ -7,10 +7,19 @@ const Certifications = () => {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   useEffect(() => {
-    document.body.style.overflow = selectedCertificate ? "hidden" : "auto";
+    if (!selectedCertificate) return;
 
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedCertificate(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    // Dikosongkan (bukan "auto") supaya overflow-x-hidden di body tetap berlaku
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedCertificate]);
 
@@ -42,7 +51,7 @@ const Certifications = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         Licenses & Certifications
       </motion.h2>
@@ -55,10 +64,10 @@ const Certifications = () => {
       >
         A collection of my academic and professional credentials, including a
         D1 English Language Program and TOEFL-equivalent English proficiency
-        certification from Universitas Muhammadiyah Gresik, along with three
+        certification from Universitas Muhammadiyah Gresik, along with four
         national Digital Talent Scholarship certifications: Associate Data
-        Scientist + Python, Fundamental Assistant Web Developer, and
-        Intermediate Assistant Web Developer.
+        Scientist + Python, Fundamental Assistant Web Developer,
+        Intermediate Assistant Web Developer, and Programming Fundamental.
       </motion.p>
 
       <motion.div
@@ -126,10 +135,14 @@ const Certifications = () => {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="bg-white dark:bg-darkHover rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col relative border border-gray-200 dark:border-gray-700 overflow-hidden"
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedCertificate.title}
             >
               {/* Tombol Tutup SVG */}
               <button
                 onClick={closeModal}
+                aria-label="Close"
                 className="absolute top-4 right-4 z-10 text-gray-500 hover:text-red-500 bg-white/90 dark:bg-darkHover/90 shadow-sm rounded-full p-2"
               >
                 <svg
@@ -180,7 +193,7 @@ const Certifications = () => {
                     </div>
                   ) : (
                     <div className="w-full h-40 flex items-center justify-center text-gray-500 italic">
-                      Gambar sertifikat belum tersedia.
+                      Certificate image not available yet.
                     </div>
                   )}
                 </div>
@@ -191,17 +204,17 @@ const Certifications = () => {
                     {selectedCertificate.title}
                   </h2>
 
-                  <div className="flex flex-col gap-2 text-sm text-gray-700 dark:text-white/90 font-sans border-b border-gray-200 dark:border-gray-700 pb-4">
+                  <div className="flex flex-col gap-2 text-sm text-gray-700 dark:text-white/90 border-b border-gray-200 dark:border-gray-700 pb-4">
                     <p>
-                      <strong>Penerbit:</strong> {selectedCertificate.issuer}
+                      <strong>Issuer:</strong> {selectedCertificate.issuer}
                     </p>
                     <p>
-                      <strong>Tanggal Diterbitkan:</strong>{" "}
+                      <strong>Date Issued:</strong>{" "}
                       {selectedCertificate.date_issued}
                     </p>
                     {selectedCertificate.credential_id && (
                       <p>
-                        <strong>ID Kredensial:</strong>{" "}
+                        <strong>Credential ID:</strong>{" "}
                         {selectedCertificate.credential_id}
                       </p>
                     )}

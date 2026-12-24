@@ -5,7 +5,7 @@ const publicationData = [
   {
     type: "Research Article",
     title:
-      "Perancangan dan Simulasi Jaringan IP Camera Menggunakan Fitur VLAN: Studi Kasus CV Rozitech Multimdia Indonesia",
+      "Perancangan dan Simulasi Jaringan IP Camera Menggunakan Fitur VLAN: Studi Kasus CV Rozitech Multimedia Indonesia",
     journal: "Applied Informatics Research",
     year: "2026",
     description:
@@ -47,7 +47,7 @@ const Publication = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         Scientific Publications
       </motion.h2>

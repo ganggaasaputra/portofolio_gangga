@@ -25,7 +25,7 @@ const Work = ({ isDarkMode }) => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-center text-5xl font-ovo"
+        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
       >
         My Latest Project
       </motion.h2>
@@ -37,7 +37,7 @@ const Work = ({ isDarkMode }) => {
         className="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo"
       >
         Explore my latest multidisciplinary projects. This portfolio highlights
-        my ability to bridge technical and creative domainsÍ.
+        my ability to bridge technical and creative domains.
       </motion.p>
 
       <motion.div
@@ -51,11 +51,16 @@ const Work = ({ isDarkMode }) => {
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
-              className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group"
-              style={{
-                backgroundImage: `url(${project.bgImage.src || project.bgImage})`,
-              }}
+              className="aspect-square rounded-lg relative cursor-pointer group"
             >
+              {/* alt kosong: judul proyek sudah tertulis di kartu */}
+              <Image
+                src={project.bgImage}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 38vw, 76vw"
+                className="object-cover rounded-lg"
+              />
               <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 px-5 py-3 flex items-center justify-between duration-500 group-hover:bottom-7">
                 <div>
                   <h2 className="font-semibold">{project.title}</h2>

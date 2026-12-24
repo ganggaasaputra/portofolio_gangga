@@ -43,9 +43,9 @@ import web from "./web.svg";
 import hardware from "./hardware.svg";
 import design_icon from "./design.svg";
 import academic from "./academic.svg";
-import d1_cert_page1 from "./d1_cert_page1.png";
-import d1_cert_page2 from "./d1_cert_page2.png";
-import toefl_thumb from "./toefl_thumb.png";
+import d1_cert_page1 from "./d1_cert_page1.jpg";
+import d1_cert_page2 from "./d1_cert_page2.jpg";
+import toefl_thumb from "./toefl_thumb.jpg";
 import sertif_1_page1 from "./sertif_1_page1.jpg";
 import sertif_1_page2 from "./sertif_1_page2.jpg";
 import sertif_2_page1 from "./sertif_2_page1.jpg";
@@ -129,7 +129,7 @@ export const workData = [
   },
   {
     title: "KKN Logo Design Project",
-    description: "Graphics Design",
+    description: "Graphic Design",
     bgImage: "/work-3.png",
     link: "/project/design",
   },
@@ -141,7 +141,7 @@ export const certificationData = [
     full_image: [assets.d1_cert_page1, assets.d1_cert_page2],
     title: "D1 English Language Program",
     issuer: "Universitas Muhammadiyah Gresik",
-    date_issued: "5 May 2019",
+    date_issued: "9 September 2024",
     credential_id: "220602036",
     full_description:
       "Completed a Diploma 1 English Language program focused on professional communication, grammar, and listening skills. The program provided a strong foundation for using English in a professional environment.",
@@ -169,7 +169,7 @@ export const certificationData = [
   {
     thumbnail: assets.sertif_2_page1,
     full_image: [assets.sertif_2_page1, assets.sertif_2_page2],
-    title: "Fundamental of Assistant Web Developer - National",
+    title: "Fundamental of Assistant Web Developer - Nasional",
     issuer: "Digital Talent Scholarship 2026",
     date_issued: "3 September 2026",
     credential_id: "21211988840-7101/DTA/BLSDM.Komdigi/2026",
@@ -179,7 +179,7 @@ export const certificationData = [
   {
     thumbnail: assets.sertif_3_page1,
     full_image: [assets.sertif_3_page1, assets.sertif_3_page2],
-    title: "Intermediate Assistant Web Developer - National",
+    title: "Intermediate Assistant Web Developer - Nasional",
     issuer: "Digital Talent Scholarship 2026",
     date_issued: "3 September 2026",
     credential_id: "21211989840-1908/DTA/BLSDM.Komdigi/2026",
@@ -203,7 +203,7 @@ export const infoList = [
     icon: assets.code_icon,
     iconDark: assets.code_icon_dark,
     title: "Languages",
-    description: "HTML, CSS, JavaScript React Js, Next Js, MySQL",
+    description: "HTML, CSS, JavaScript, React.js, Next.js, MySQL",
   },
   {
     icon: assets.edu_icon,
@@ -220,9 +220,9 @@ export const infoList = [
 ];
 
 export const toolsData = [
-  assets.vscode,
-  assets.mysql,
-  assets.react,
-  assets.coreldraw,
-  assets.git,
+  { name: "Visual Studio Code", icon: assets.vscode },
+  { name: "MySQL", icon: assets.mysql },
+  { name: "React", icon: assets.react },
+  { name: "CorelDRAW", icon: assets.coreldraw },
+  { name: "Git", icon: assets.git },
 ];

@@ -12,33 +12,33 @@ import Work from "./components/Work";
 
 export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
+  // Tema awal sudah dipasang oleh skrip di layout.js, di sini cukup dibaca
   useEffect(() => {
-    const savedTheme = localStorage.theme;
-    const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    window.requestAnimationFrame(() => {
-      setIsDarkMode(savedTheme === "dark" || (!savedTheme && prefersDarkMode));
-      setIsMounted(true);
+    const frame = window.requestAnimationFrame(() => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
     });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  useEffect(() => {
-    if (!isMounted) return;
+  const toggleTheme = () => {
+    const nextIsDark = !document.documentElement.classList.contains("dark");
 
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.theme = "dark";
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.theme = "light";
+    document.documentElement.classList.toggle("dark", nextIsDark);
+    setIsDarkMode(nextIsDark);
+
+    // Kunci lama "theme" tidak dipakai: versi lama mengisinya tanpa klik pengunjung
+    try {
+      localStorage.setItem("theme-choice", nextIsDark ? "dark" : "light");
+    } catch {
+      // Penyimpanan diblokir browser: tema tetap berganti, hanya tidak tersimpan
     }
-  }, [isDarkMode, isMounted]); // Masukkan isMounted ke dependency array
+  };
 
   return (
     <>
-      <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
+      <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
       <Header isDarkMode={isDarkMode} />
       <About isDarkMode={isDarkMode} />
       <Certifications isDarkMode={isDarkMode} />

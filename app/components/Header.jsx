@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 function Header() {
   return (
-    <div className="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4">
+    <div className="w-11/12 max-w-3xl text-center mx-auto min-h-screen py-24 flex flex-col items-center justify-center gap-4">
       <motion.div
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
@@ -13,7 +13,8 @@ function Header() {
       >
         <Image
           src={assets.profile_img}
-          alt="Profile Picture"
+          alt="Portrait of Gangga Aditya Saputra"
+          sizes="128px"
           className="rounded-full w-32"
         />
       </motion.div>
@@ -40,7 +41,7 @@ function Header() {
         // Mengubah huruf kapital dan font-ovo
         className="text-3xl sm:text-6xl lg:text-[66px] font-ovo"
       >
-        Software Engineer Based in Gresik
+        Software Developer Based in Gresik
       </motion.h1>
 
       <motion.p
@@ -49,8 +50,8 @@ function Header() {
         transition={{ duration: 0.6, delay: 0.7 }}
         className="max-w-2xl mx-auto font-ovo"
       >
-        Informatics Engineering graduate bridging software engineer and
-        network engineering.
+        Informatics Engineering graduate building web applications end-to-end,
+        from relational databases and REST APIs to user interfaces.
       </motion.p>
 
       <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
