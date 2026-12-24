@@ -1,5 +1,7 @@
 import { Ovo } from "next/font/google";
 import profileImage from "@/assets/profile-img.png";
+import { socialLinks } from "@/data/profile";
+import MotionProvider from "./components/MotionProvider";
 import { createMetadata, siteName, siteUrl } from "./seo";
 import "./globals.css";
 
@@ -49,11 +51,7 @@ const jsonLd = {
         "PostgreSQL",
         "MySQL",
       ],
-      sameAs: [
-        "https://github.com/GanggaaSaputra",
-        "https://www.linkedin.com/in/gangga-aditya-saputra",
-        "https://www.instagram.com/gnggsptr_/",
-      ],
+      sameAs: socialLinks.map(({ href }) => href),
     },
     {
       "@type": "WebSite",
@@ -68,12 +66,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className="scroll-smooth"
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Default mode terang. Mode gelap hanya jika pengunjung pernah memilihnya;
             dipasang sebelum halaman tampil supaya layar tidak berkedip. */}
@@ -88,6 +81,10 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+        {/* Tanpa JavaScript, isi yang menunggu animasi tetap ditampilkan */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body
         className={`${ovo.variable} font-ovo antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
@@ -98,7 +95,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

@@ -1,128 +1,76 @@
-import { assets, infoList, toolsData } from "@/assets/assets";
 import Image from "next/image";
-import React from "react";
-import { motion } from "motion/react";
+import portrait from "@/assets/user-image.jpg";
+import { highlights, tools } from "@/data/profile";
+import Reveal from "./Reveal";
+import Section from "./Section";
+import ThemeImage from "./ThemeImage";
 
-const About = ({ isDarkMode }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="about"
-      className="w-full px-[12%] py-10 scroll-mt-20"
-    >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center mb-2 text-lg font-ovo"
-      >
-        Introduction
-      </motion.h4>
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
-      >
-        About Me
-      </motion.h2>
+const About = () => (
+  <Section id="about" eyebrow="Introduction" title="About Me">
+    <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 my-12 sm:my-20">
+      <Reveal className="w-64 sm:w-80 shrink-0">
+        <Image
+          src={portrait}
+          alt="Gangga Aditya Saputra"
+          sizes="(min-width: 640px) 320px, 256px"
+          className="w-full rounded-3xl"
+        />
+      </Reveal>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="flex w-full flex-col lg:flex-row items-center gap-20 my-20"
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="w-64 sm:w-80 rounded-3xl max-w-none"
-        >
-          <Image
-            src={assets.user_image}
-            alt="Gangga Aditya Saputra"
-            sizes="(min-width: 640px) 320px, 256px"
-            className="w-full rounded-3xl"
-          />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex-1"
-        >
-          <p className="mb-10 max-w-2xl font-ovo">
-            Informatics Engineering graduate with internship experience in
-            software development, IT consulting, and network infrastructure.
-            Skilled in building business applications with REST APIs and
-            relational databases, and able to translate business requirements
-            into practical digital solutions. Also experienced in installing
-            fiber optic and IP camera networks in line with HSE standards.
-            Adaptable, motivated, and eager to build and improve web
-            applications as part of a development team.
-          </p>
+      <Reveal delay={0.2} className="flex-1">
+        <p className="mb-10 max-w-2xl">
+          Informatics Engineering graduate with internship experience in
+          software development, IT consulting, and network infrastructure.
+          Skilled in building business applications with REST APIs and
+          relational databases, and able to translate business requirements into
+          practical digital solutions. Also experienced in installing fiber
+          optic and IP camera networks in line with HSE standards. Adaptable,
+          motivated, and eager to build and improve web applications as part of
+          a development team.
+        </p>
 
-          <motion.ul className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
-            {infoList.map(({ icon, iconDark, title, description }, index) => (
-              <motion.li
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8 }}
-                className="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50"
-                key={index}
-              >
-                <Image
-                  src={isDarkMode ? iconDark : icon}
-                  alt={title}
-                  className="w-7 mt-3"
-                />
-                <h3 className="my-4 font-semibold text-gray-700 dark:text-white">
-                  {title}
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-white/80">
-                  {description}
-                </p>
-              </motion.li>
-            ))}
-          </motion.ul>
+        <ul className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-6 max-w-2xl">
+          {highlights.map(({ icon, iconDark, title, description }) => (
+            <li
+              key={title}
+              className="border-[0.5px] border-gray-400 rounded-xl p-6 duration-500 hover:bg-lightHover hover:-translate-y-1 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50"
+            >
+              <ThemeImage
+                light={icon}
+                dark={iconDark}
+                className="w-7 h-7 mt-3 object-contain object-left"
+              />
+              <h3 className="my-4 font-semibold text-gray-700 dark:text-white">
+                {title}
+              </h3>
+              <p className="text-gray-600 text-sm dark:text-white/80">
+                {description}
+              </p>
+            </li>
+          ))}
+        </ul>
 
-          <motion.h4
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.3 }}
-            className="my-6 text-gray-700 font-ovo dark:text-white/80"
-          >
-            Tools I Use
-          </motion.h4>
-
-          <motion.ul
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-            className="flex items-center gap-3 sm:gap-5"
-          >
-            {toolsData.map(({ name, icon }) => (
-              <motion.li
-                whileInView={{ scale: 1.1 }}
-                className="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500"
-                key={name}
-                title={name}
-              >
-                <Image
-                  src={icon}
-                  alt={name}
-                  className="w-7 sm:w-8 object-contain"
-                />
-              </motion.li>
-            ))}
-          </motion.ul>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-};
+        <h3 className="my-6 text-gray-700 dark:text-white/80">
+          Tools & Technologies
+        </h3>
+        <ul className="flex flex-wrap items-center gap-3 sm:gap-5 max-w-[300px] sm:max-w-[380px]">
+          {tools.map(({ name, icon }) => (
+            <li
+              key={name}
+              title={name}
+              className="flex items-center justify-center w-12 sm:w-15 aspect-square border border-gray-400 rounded-lg duration-500 hover:-translate-y-1 dark:bg-white/90"
+            >
+              <Image
+                src={icon}
+                alt={name}
+                className="w-7 sm:w-9 object-contain"
+              />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
+  </Section>
+);
 
 export default About;

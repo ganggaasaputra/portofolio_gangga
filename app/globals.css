@@ -1,20 +1,15 @@
 @import "tailwindcss";
 
-/* Ini adalah terjemahan dari darkMode: 'selector' */
+/* Mode gelap diatur lewat class "dark" pada <html> */
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Terjemahan block colors */
   --color-lightHover: #fcf4ff;
   --color-darkHover: #2a004a;
   --color-darkTheme: #11001f;
 
-  /* Terjemahan block boxShadow */
   --shadow-black: 4px 4px 0 #000;
   --shadow-white: 4px 4px 0 #fff;
-
-  /* Terjemahan block gridTemplateColumns */
-  --grid-template-columns-auto: repeat(auto-fit, minmax(200px, 1fr));
 }
 
 /* Font Ovo dari next/font di layout.js, dipakai di seluruh situs */
@@ -22,7 +17,22 @@
   --font-ovo: var(--next-ovo), serif;
 }
 
-/* Biarkan kode CSS bawaan lu (misal: html scroll-behavior) tetap di bawah sini */
-html {
-  scroll-behavior: smooth;
+:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: #c4b5fd;
+}
+
+/* Halaman di belakang tidak ikut bergulir saat dialog terbuka */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

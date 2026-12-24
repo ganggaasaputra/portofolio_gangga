@@ -1,85 +1,48 @@
-import { workData, assets } from "@/assets/assets";
 import Image from "next/image";
-import React from "react";
-import { motion } from "motion/react";
 import Link from "next/link";
+import sendIcon from "@/assets/send-icon.png";
+import { projects } from "@/data/projects";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
-const Work = ({ isDarkMode }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="work"
-      className="w-full px-[12%] py-10 scroll-mt-20"
+const Work = () => (
+  <Section
+    id="work"
+    eyebrow="My Project"
+    title="My Latest Project"
+    description="Explore my latest multidisciplinary projects. This portfolio highlights my ability to bridge technical and creative domains."
+  >
+    <Reveal
+      delay={0.2}
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-12"
     >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center mb-2 text-lg font-ovo"
-      >
-        My Project
-      </motion.h4>
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-center text-5xl max-[374px]:text-4xl font-ovo"
-      >
-        My Latest Project
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo"
-      >
-        Explore my latest multidisciplinary projects. This portfolio highlights
-        my ability to bridge technical and creative domains.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-10 dark:text-black"
-      >
-        {workData.map((project, index) => (
-          <Link href={project.link || "#"} key={index}>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.3 }}
-              className="aspect-square rounded-lg relative cursor-pointer group"
-            >
-              {/* alt kosong: judul proyek sudah tertulis di kartu */}
-              <Image
-                src={project.bgImage}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 38vw, 76vw"
-                className="object-cover rounded-lg"
-              />
-              <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 px-5 py-3 flex items-center justify-between duration-500 group-hover:bottom-7">
-                <div>
-                  <h2 className="font-semibold">{project.title}</h2>
-                  <p className="text-sm text-gray-700">{project.description}</p>
-                </div>
-                <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                  <Image
-                    src={assets.send_icon}
-                    alt="send icon"
-                    className="w-5"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </Link>
-        ))}
-      </motion.div>
-    </motion.div>
-  );
-};
+      {projects.map(({ title, category, image, path }) => (
+        <Link
+          key={path}
+          href={path}
+          className="group relative aspect-square rounded-lg duration-300 hover:scale-105"
+        >
+          {/* alt kosong: judul proyek sudah tertulis di kartu */}
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 38vw, 88vw"
+            className="object-cover rounded-lg"
+          />
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 w-10/12 px-5 py-3 flex items-center justify-between gap-3 rounded-md bg-white text-black duration-500 group-hover:bottom-7">
+            <div>
+              <h3 className="font-semibold leading-6">{title}</h3>
+              <p className="text-sm text-gray-700">{category}</p>
+            </div>
+            <div className="shrink-0 border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+              <Image src={sendIcon} alt="" className="w-5" />
+            </div>
+          </div>
+        </Link>
+      ))}
+    </Reveal>
+  </Section>
+);
 
 export default Work;

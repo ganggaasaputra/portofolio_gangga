@@ -13,11 +13,12 @@ Source code of my personal portfolio: a responsive website presenting my work ex
 
 ## Features
 
-- **Responsive layout** for phones, tablets, and desktops
+- **Responsive layout** from small phones to large desktop screens
 - **Dark and light mode** with light as the default, remembering the visitor's choice
-- **Project case studies**, each with its own page and image gallery
+- **Project case studies**, each with its own page and a swipeable image gallery
 - **Certificate viewer** showing the full documents in a dialog
-- **Contact form** powered by Web3Forms, with sending and error states
+- **Contact form** powered by Web3Forms, with spam protection and clear sending and error states
+- **Accessible interface**: keyboard-friendly menu and dialogs, visible focus, and support for reduced motion
 - **Search and social metadata**: per-page titles and descriptions, preview images, sitemap, and structured data
 - **Security headers**, including a Content Security Policy
 
@@ -25,9 +26,9 @@ Source code of my personal portfolio: a responsive website presenting my work ex
 
 | Project | Summary | Technologies |
 | --- | --- | --- |
-| [Laptop Sales Forecasting System](https://ganggaadityasaputra.vercel.app/project/sales-forecast) ([source](https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop)) | Forecasts monthly laptop sales with Triple Exponential Smoothing, using data from January 2020 to March 2026 | React, Node.js, Express, MySQL |
+| [Laptop Sales Forecasting System](https://ganggaadityasaputra.vercel.app/project/sales-forecast) ([source](https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop)) | Forecasts monthly laptop sales with Triple Exponential Smoothing, using data from January 2020 to March 2026 (MAPE 9.07%, version 1.0.0) | React, Node.js, Express, MySQL, Tailwind CSS |
 | [Developer Portfolio](https://ganggaadityasaputra.vercel.app/project/portfolio) | This website | Next.js, Tailwind CSS, Motion |
-| [Logo & Brand Identity Design](https://ganggaadityasaputra.vercel.app/project/design) | KKN-48 Bawean emblem and print materials | CorelDRAW |
+| [Logo & Brand Identity Design](https://ganggaadityasaputra.vercel.app/project/design) | KKN-48 Bawean emblem, logo philosophy, and color palette | CorelDRAW |
 
 ## Tech stack
 
@@ -80,17 +81,28 @@ npm run dev
 
 ```text
 app/
-├── components/      Sections of the home page
+├── components/      Home page sections and shared components
+│   └── project/     Layout and image gallery of the case study pages
 ├── project/         Project case study pages
 ├── layout.js        Root layout, font, metadata, and structured data
 ├── page.js          Home page
+├── not-found.jsx    404 page
 ├── seo.js           Shared SEO settings
 ├── robots.js        Generates robots.txt
 └── sitemap.js       Generates sitemap.xml
-assets/              Images, icons, and content data (assets.js)
-public/              Resume and project screenshots
+data/                Content: profile, experience, certifications, publications, projects
+assets/              Images and icons imported by the components
+public/              Resume, sample report, and project images
 next.config.mjs      Next.js configuration and security headers
 ```
+
+To update the content of the home page, edit the files in `data/`.
+
+## Security
+
+- Response headers set in `next.config.mjs`: Content Security Policy, clickjacking protection, MIME sniffing protection, and restricted browser permissions
+- No server-side code or database, so there is no user data stored by this website
+- `NEXT_PUBLIC_WEB3FORMS_KEY` is a public form identifier by design. It can only send messages to the registered inbox, and environment files are excluded from Git
 
 ## Contact
 

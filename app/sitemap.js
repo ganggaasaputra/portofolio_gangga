@@ -1,8 +1,9 @@
-import { projectPaths, siteUrl } from "./seo";
+import { projects } from "@/data/projects";
+import { siteUrl } from "./seo";
 
 export default function sitemap() {
   return [
     { url: siteUrl },
-    ...projectPaths.map((path) => ({ url: `${siteUrl}${path}` })),
+    ...projects.map(({ path }) => ({ url: `${siteUrl}${path}` })),
   ];
 }

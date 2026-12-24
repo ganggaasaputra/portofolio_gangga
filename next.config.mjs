@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  "img-src 'self' data:",
   "font-src 'self'",
   `connect-src 'self' https://api.web3forms.com${isDev ? " ws:" : ""}`,
   "object-src 'none'",
@@ -22,16 +22,19 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
-  // Letakkan langsung di root objek, bukan di dalam experimental
-  allowedDevOrigins: ['192.168.1.8', 'localhost:3000'],
+  // 90 dipakai galeri proyek agar teks pada gambar tetap tajam
+  images: { qualities: [75, 90] },
+  // Perangkat di jaringan lokal yang boleh membuka server development
+  allowedDevOrigins: ["192.168.1.8"],
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

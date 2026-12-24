@@ -1,12 +1,6 @@
 export const siteUrl = "https://ganggaadityasaputra.vercel.app";
 export const siteName = "Gangga Aditya Saputra";
 
-export const projectPaths = [
-  "/project/sales-forecast",
-  "/project/portfolio",
-  "/project/design",
-];
-
 // openGraph dan twitter diganti utuh oleh segmen anak (tidak digabung),
 // jadi setiap halaman harus mengisinya lengkap lewat fungsi ini.
 export function createMetadata({ title, description, path }) {

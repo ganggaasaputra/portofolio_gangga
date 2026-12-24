@@ -1,225 +1,151 @@
-"use client";
-import React, { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
+import ProjectGallery from "@/app/components/project/ProjectGallery";
+import ProjectPage, {
+  FeatureList,
+  ProjectHeading,
+} from "@/app/components/project/ProjectPage";
+import { createMetadata } from "@/app/seo";
 
-export default function SalesForecastDetail() {
-  // 1. Siapkan Array berisi daftar gambar lu di sini
-  // Pastikan nama file ini sesuai dengan yang ada di folder public lu
-  const images = [
-    "/forecast-1.png",
-    "/forecast-2.png",
-    "/forecast-3.png",
-    "/forecast-4.png",
-    "/forecast-5.png",
-    "/forecast-6.png",
-    "/forecast-7.png",
-    "/forecast-8.png",
-    "/forecast-9.png",
-  ];
+const title = "Laptop Sales Forecasting System";
 
-  // 2. State untuk melacak gambar yang sedang aktif
-  const [currentIndex, setCurrentIndex] = useState(0);
+export const metadata = createMetadata({
+  title,
+  description:
+    "Case study of a web application that forecasts monthly laptop sales with Triple Exponential Smoothing, built with React, Node.js, Express, and MySQL.",
+  path: "/project/sales-forecast",
+});
 
-  // 3. Fungsi untuk geser kanan
-  const nextImage = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1,
-    );
-  };
+const repository =
+  "https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop";
+const reportPdf = "/laptop-sales-forecast-report.pdf";
 
-  // 4. Fungsi untuk geser kiri
-  const prevImage = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1,
-    );
-  };
+// Tampilan aplikasi versi 1.0.0, memakai data contoh (bukan penjualan toko)
+const images = [
+  {
+    src: "/forecast-dashboard.png",
+    title: "Dashboard",
+    caption: "Next month's forecast, sales trend, and key figures",
+  },
+  {
+    src: "/forecast-sales-data.png",
+    title: "Sales data",
+    caption: "Monthly records with search, year filter, and Excel import",
+  },
+  {
+    src: "/forecast-forecasting.png",
+    title: "Forecasting",
+    caption: "Adjustable model parameters and forecast length",
+  },
+  {
+    src: "/forecast-report.png",
+    title: "Forecast report",
+    caption: "Parameters, accuracy, and results, ready to print",
+  },
+  {
+    src: "/forecast-history.png",
+    title: "Forecast history",
+    caption: "Accuracy comparison between previous runs",
+  },
+];
 
-  return (
-    <div className="min-h-screen pt-24 pb-20 px-[5%] sm:px-[10%] lg:px-[12%] dark:bg-darkTheme dark:text-white">
-      {/* Tombol Back */}
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <Link
-          href="/#work"
-          className="inline-flex items-center gap-2 mb-8 text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors"
+const features = [
+  "Dashboard with next month's forecast, key figures, and actual versus predicted sales as a chart or table.",
+  "Sales data management with search, year filter, and Excel import that reports duplicate or missing months.",
+  "Triple Exponential Smoothing (multiplicative Holt-Winters) with adjustable parameters and visible calculation steps.",
+  "Forecast report with accuracy metrics and results, ready to print or save as PDF.",
+  "Forecast history to compare accuracy and reuse the best parameters.",
+  "Secure login with hashed passwords, rate limiting, and role-based access.",
+];
+
+const details = [
+  {
+    label: "Version",
+    value: (
+      <>
+        <a
+          href={`${repository}/releases/tag/v1.0.0`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 hover:text-black dark:hover:text-white"
         >
-          <span>&larr;</span> Back
-        </Link>
-      </motion.div>
+          1.0.0
+        </a>{" "}
+        (December 2026)
+      </>
+    ),
+  },
+  { label: "Type", value: "Academic Research Project" },
+  { label: "Client", value: "Alibaba Original Store" },
+  { label: "Role", value: "Software Developer" },
+];
 
-      {/* Hero Section */}
-      <motion.h1
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="text-4xl md:text-5xl font-ovo mb-6 text-center"
-      >
-        Laptop Sales Forecasting System
-      </motion.h1>
+export default function SalesForecastProject() {
+  return (
+    <ProjectPage
+      title={title}
+      intro="A web application that forecasts monthly laptop sales with the Triple Exponential Smoothing method. It turns historical sales data into charts, accuracy metrics, and print-ready reports for stock planning."
+      gallery={
+        <ProjectGallery
+          images={images}
+          note="Screenshots use sample data, not actual store sales."
+          frameClassName="aspect-[1895/1019] bg-gray-200 dark:bg-gray-800"
+        />
+      }
+      tags={["React", "Node.js", "Express", "MySQL", "Tailwind CSS"]}
+      details={details}
+      repository={repository}
+    >
+      <ProjectHeading>Project Overview</ProjectHeading>
+      <p>
+        This system was developed as a case study for Alibaba Original Store in
+        Gresik to support inventory planning. It learns the level, trend, and
+        yearly seasonality from 75 months of sales data (January 2020 – March
+        2026), then forecasts the next 6, 12, or 24 months. On the store&apos;s
+        data, the recommended parameters (α 0.3, β 0.5, γ 0.9) reach a MAPE of
+        9.07% and an MAE of 1.26 units, measured on one-month-ahead predictions
+        across 63 months.
+      </p>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="text-lg text-gray-700 dark:text-white/80 max-w-3xl mx-auto leading-relaxed mb-10 font-ovo text-center"
-      >
-        A full-stack web application designed to predict future laptop sales
-        accurately using the Triple Exponential Smoothing method. Built to
-        process monthly historical sales data and provide actionable business
-        insights.
-      </motion.p>
+      <ProjectHeading>Key Features</ProjectHeading>
+      <FeatureList items={features} />
 
-      {/* Fitur Image Slider (Geser Gambar) */}
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="w-full aspect-video bg-gray-200 dark:bg-gray-800 rounded-xl overflow-hidden mb-16 relative group shadow-lg"
-      >
-        {/* Gambar yang ditampilkan dengan efek animasi per index */}
-        <motion.div
-          key={currentIndex}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="w-full h-full relative"
+      <ProjectHeading>Sample Report</ProjectHeading>
+      <div className="flex flex-col sm:flex-row gap-6 items-center">
+        {/* Tautan gambar dilewati keyboard karena tombol di sebelahnya sama */}
+        <a
+          href={reportPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="shrink-0 w-48 rounded-lg overflow-hidden border border-gray-200 shadow-md hover:shadow-xl transition dark:border-white/10"
         >
           <Image
-            src={images[currentIndex]}
-            alt={`Sales Forecasting System Screenshot ${currentIndex + 1}`}
-            fill
-            className="object-cover"
+            src="/forecast-report-preview.png"
+            alt=""
+            width={1110}
+            height={1410}
+            sizes="192px"
+            className="w-full h-auto"
           />
-        </motion.div>
-
-        {/* Tombol Kiri */}
-        <button
-          onClick={prevImage}
-          aria-label="Previous image"
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
-        >
-          &#10094;
-        </button>
-
-        {/* Tombol Kanan */}
-        <button
-          onClick={nextImage}
-          aria-label="Next image"
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition duration-300"
-        >
-          &#10095;
-        </button>
-
-        {/* Indikator Titik (Dots) di bawah gambar */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              aria-label={`Show image ${index + 1}`}
-              className={`w-2.5 h-2.5 rounded-full transition ${
-                currentIndex === index
-                  ? "bg-white scale-125"
-                  : "bg-white/50 hover:bg-white/80"
-              }`}
-            />
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Grid Layout untuk Konten Detail */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* Kolom Kiri: Overview & Fitur */}
-        <div className="lg:col-span-2">
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl font-semibold mb-4 border-b pb-2 dark:border-white/20">
-              Project Overview
-            </h2>
-            <p className="text-gray-700 dark:text-white/80 mb-6 leading-relaxed">
-              This system was developed as a case study for Alibaba Original
-              Store to solve the challenge of inventory management. By utilizing
-              sales data from January 2020 to March 2026, the application calculates trends
-              and seasonality through the Triple Exponential Smoothing
-              algorithm, allowing the store to anticipate market demand and
-              optimize their laptop stock efficiently.
-            </p>
-
-            <h2 className="text-2xl font-semibold mb-4 border-b pb-2 dark:border-white/20 mt-10">
-              Key Features
-            </h2>
-            <ul className="list-disc list-inside text-gray-700 dark:text-white/80 space-y-3">
-              <li>
-                Implementation of the Triple Exponential Smoothing algorithm for
-                accurate time-series forecasting.
-              </li>
-              <li>Dynamic processing of monthly sales data (January 2020 – March 2026).</li>
-              <li>Interactive data visualization and reporting dashboards.</li>
-              <li>Secure backend architecture for database management.</li>
-            </ul>
-          </motion.div>
-        </div>
-
-        {/* Kolom Kanan: Tech Stack & Info */}
+        </a>
         <div>
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="bg-gray-50 dark:bg-darkHover/30 p-6 rounded-xl border border-gray-200 dark:border-white/10"
+          <p className="mb-5">
+            A report generated by the application from sample data: model
+            parameters, accuracy, the 12-month forecast, and a month-by-month
+            comparison of actual and predicted sales. Written in Indonesian, 3
+            pages.
+          </p>
+          <a
+            href={reportPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 py-2.5 border border-gray-500 rounded-full hover:bg-gray-100 transition dark:border-white/50 dark:hover:bg-darkHover"
           >
-            <h3 className="text-xl font-semibold mb-4">Technologies Used</h3>
-            <div className="flex flex-wrap gap-2 mb-8">
-              <span className="px-3 py-1 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-600 rounded-full text-sm">
-                React
-              </span>
-              <span className="px-3 py-1 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-600 rounded-full text-sm">
-                Node.js
-              </span>
-              <span className="px-3 py-1 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-600 rounded-full text-sm">
-                Express
-              </span>
-              <span className="px-3 py-1 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-600 rounded-full text-sm">
-                MySQL
-              </span>
-            </div>
-
-            <h3 className="text-xl font-semibold mb-4">Project Details</h3>
-            <ul className="space-y-3 text-sm text-gray-700 dark:text-white/80">
-              <li>
-                <strong>Type:</strong> Academic Research Project
-              </li>
-              <li>
-                <strong>Client:</strong> Alibaba Original Store
-              </li>
-              <li>
-                <strong>Role:</strong> Full-Stack Developer
-              </li>
-            </ul>
-
-            <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
-              <a
-                href="https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 bg-black text-white rounded-full hover:bg-gray-800 transition dark:bg-white dark:text-black dark:hover:bg-gray-200"
-              >
-                View on GitHub
-              </a>
-            </div>
-          </motion.div>
+            View Sample Report (PDF)
+          </a>
         </div>
       </div>
-    </div>
+    </ProjectPage>
   );
 }
