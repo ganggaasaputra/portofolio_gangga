@@ -1,15 +1,21 @@
 export const projects = [
   {
-    title: "Sales Forecasting Project",
+    title: "Finara AI Project",
     category: "Web Development",
-    image: "/work-forecast.jpg",
-    path: "/project/sales-forecast",
+    image: "/work-finara.jpg",
+    path: "/project/finara-ai",
   },
   {
     title: "Portfolio Project",
     category: "Web Development",
     image: "/work-portfolio.jpg",
     path: "/project/portfolio",
+  },
+  {
+    title: "Sales Forecasting Project",
+    category: "Web Development",
+    image: "/work-forecast.jpg",
+    path: "/project/sales-forecast",
   },
   {
     title: "KKN Logo Design Project",

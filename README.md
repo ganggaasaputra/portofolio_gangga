@@ -26,8 +26,9 @@ Source code of my personal portfolio: a responsive website presenting my work ex
 
 | Project | Summary | Technologies |
 | --- | --- | --- |
-| [Laptop Sales Forecasting System](https://ganggaadityasaputra.vercel.app/project/sales-forecast) ([source](https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop)) | Forecasts monthly laptop sales with Triple Exponential Smoothing, using data from January 2020 to March 2026 (MAPE 9.07%, version 1.0.0) | React, Node.js, Express, MySQL, Tailwind CSS |
+| [Finara AI](https://ganggaadityasaputra.vercel.app/project/finara-ai) ([source](https://github.com/ganggaasaputra/finara-ai), [live](https://finaraai.vercel.app)) | Personal finance app that records transactions from plain sentences and receipt photos (version 0.3.0) | Next.js, TypeScript, Supabase, Prisma, Google Gemini, Tailwind CSS |
 | [Developer Portfolio](https://ganggaadityasaputra.vercel.app/project/portfolio) | This website | Next.js, Tailwind CSS, Motion |
+| [Laptop Sales Forecasting System](https://ganggaadityasaputra.vercel.app/project/sales-forecast) ([source](https://github.com/GanggaaSaputra/sistem-peramalan-penjualan-laptop)) | Forecasts monthly laptop sales with Triple Exponential Smoothing, using data from January 2020 to March 2026 (MAPE 9.07%, version 1.0.0) | React, Node.js, Express, MySQL, Tailwind CSS |
 | [Logo & Brand Identity Design](https://ganggaadityasaputra.vercel.app/project/design) | KKN-48 Bawean emblem, logo philosophy, and color palette | CorelDRAW |
 
 ## Tech stack

@@ -22,6 +22,7 @@ const ProjectPage = ({
   tagsTitle = "Technologies Used",
   tags,
   details,
+  liveUrl,
   repository,
   children,
 }) => (
@@ -73,16 +74,32 @@ const ProjectPage = ({
             ))}
           </ul>
 
-          {repository && (
-            <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
-              <a
-                href={repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full py-3 text-center bg-black text-white rounded-full hover:bg-gray-800 transition dark:bg-white dark:text-black dark:hover:bg-gray-200"
-              >
-                View on GitHub
-              </a>
+          {(liveUrl || repository) && (
+            <div className="mt-8 pt-6 space-y-3 border-t border-gray-200 dark:border-white/10">
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-3 text-center border border-black bg-black text-white rounded-full hover:bg-gray-800 transition dark:border-white dark:bg-white dark:text-black dark:hover:bg-gray-200"
+                >
+                  Visit Live Site
+                </a>
+              )}
+              {repository && (
+                <a
+                  href={repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`block w-full py-3 text-center border rounded-full transition ${
+                    liveUrl
+                      ? "border-gray-500 hover:bg-gray-100 dark:border-white/50 dark:hover:bg-darkHover"
+                      : "border-black bg-black text-white hover:bg-gray-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-gray-200"
+                  }`}
+                >
+                  View on GitHub
+                </a>
+              )}
             </div>
           )}
         </Reveal>
