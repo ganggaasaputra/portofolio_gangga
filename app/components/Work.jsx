@@ -14,7 +14,7 @@ const Work = () => (
   >
     <Reveal
       delay={0.2}
-      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 my-12"
+      className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto my-12"
     >
       {projects.map(({ title, category, image, path }) => (
         <Link
@@ -27,10 +27,10 @@ const Work = () => (
             src={image}
             alt=""
             fill
-            sizes="(min-width: 1280px) 20vw, (min-width: 640px) 38vw, 88vw"
+            sizes="(min-width: 1024px) 372px, (min-width: 640px) 38vw, 88vw"
             className="object-cover rounded-lg"
           />
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 w-10/12 px-5 sm:max-md:w-11/12 sm:max-md:px-4 xl:max-2xl:w-11/12 xl:max-2xl:px-4 py-3 flex items-center justify-between gap-3 rounded-md bg-white text-black duration-500 group-hover:bottom-7">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 w-10/12 px-5 sm:max-md:w-11/12 sm:max-md:px-4 py-3 flex items-center justify-between gap-3 rounded-md bg-white text-black duration-500 group-hover:bottom-7">
             <div>
               <h3 className="font-semibold leading-6">{title}</h3>
               <p className="text-sm text-gray-700">{category}</p>

@@ -48,7 +48,8 @@ export const highlights = [
     icon: projectIcon,
     iconDark: projectIconDark,
     title: "Projects",
-    description: "Built more than 3 projects",
+    description:
+      "Built more than 4 projects across web development, AI, and graphic design",
   },
 ];
 
