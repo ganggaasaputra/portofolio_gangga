@@ -22,7 +22,7 @@ const images = [
     caption: "Introduction with quick links to contact and resume",
   },
   {
-    src: "/portfolio-about.png",
+    src: "/portfolio-about-me.png",
     title: "About",
     caption: "Profile, tech stack, education, and tools",
   },
@@ -42,7 +42,7 @@ const images = [
     caption: "Research article and undergraduate thesis",
   },
   {
-    src: "/portfolio-projects.png",
+    src: "/portfolio-project-list.png",
     title: "Projects",
     caption: "Case studies, each with its own detail page",
   },
